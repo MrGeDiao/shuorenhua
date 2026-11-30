@@ -317,3 +317,16 @@
 - CLI 版本：未记录
 - 归档：`results-v2.6.0.md`
 - 原始输出：本地保留在 `tasks/current/v2.6-depromo-20261016/`（未入库）
+
+
+## v2.7.0 / v2.7.1 修订稿全量与定向验证（2026-11-10 / 11-18，本条 2026-11-30 补登）
+
+- v2.7.0：11 篇长文 + 三种撤销 + 30 条默认抽测，Claude Code `2.1.321`（`claude-opus-5-5`）与 Codex CLI `0.167`（`gpt-6.1-sol`），主审 `claude-fable-5-2`；归档 `results-v2.7.0.md`，原始输出在 `tasks/current/v2.7-r3-20261108/`。
+- v2.7.1：3 篇问题长文 + 3 道默认短题（共 12 次调用），Claude Code `2.1.326`（`claude-opus-5-5`，`--setting-sources ""`）与 Codex CLI `0.169.0`（`gpt-6.1-sol`）；归档 `results-v2.7.1.md`，原始输出在 `tasks/current/v2.7.1-eval-20261118/`。
+
+## v2.8.0 边界消融 + 本地文件修订验证（2026-11-30）
+
+- **第 1 步（`editing-guide.md` 消融）**：从 `evals/v2.5/suite.json` 冻结选定 20 道边界题（核心 10 题，该改 11 题、不该改 9 题），比较 `v2.7.1` 原样 4 文件（A 组）与删 `editing-guide.md` 及两处指针（B 组）。环境：Claude Code `2.1.332`（纯 `claude-opus-5-5`，`--safe-mode --strict-mcp-config --setting-sources ""`）与 Codex CLI `0.172.0`（`gpt-6.2-sol`，禁用 `.codex` 与 `.agents` 双宿主 skill）；零工具交叉主审（Codex 审 Claude 线，Claude 审 Codex 线，开跑前各过 2 次 `B-33` 校准），Gemini 4 Carbon 独立整合复核。共 `138 / 150` 次调用（正式改写 80 + 校准 4 + 首轮盲审 31 + 8 组单边差异复跑改写 16 + 复跑盲审 7），零技术重试。结果：A 组读取率 Claude `2/20`（10%）、Codex `5/20`（25%），但主集核心题 `B-121` 在 Claude 线出现 `2/2` 确认回归，按事前冻结红线保留 `editing-guide.md` 不动。
+- **第 2 步（修订模式「改本地文件」分支）**：只在 `references/revision.md` 新增「改本地文件」一节，跑 3 篇长文文件修订（`AI-AIWX-1`、`AI-GEN-KIMI`、`NORMAL-WN-1`）+ `AI-AIWX-1` 会话分叉 3 种文件撤销 + 1 条粘贴探针，Claude Code `2.1.332`（`claude-opus-5-5`，`Read,Edit,Write`）与 Codex CLI `0.172.0`（`gpt-6.2-sol`，`workspace-write`）各 7 次，共 14 次冻结调用；Gemini 4 Carbon 按 `v2.7.0` 判分标准逐条审阅 6 份清单。Claude 全项通过（定位 46/46、3 份磁盘文件逐字节一致、撤销 3/3 逐字节还原、粘贴探针通过、底线失败 `1.00` 处/篇）；Codex 撤销 3/3 与粘贴探针通过，首轮 `AI-GEN-KIMI` 清单套反引号致严格解析 `0/65`（剥反引号核对磁盘逐字节一致），底线失败 `3.33` 处/篇未过 `1.8` 线。补「前后不加原文没有的反引号」后单跑 Codex `AI-GEN-KIMI` 补验 1 次：`63/63` 定位、磁盘逐字节一致。维护者确认按 `v2.7.0` 口径合入发布。
+- 归档：`results-v2.8.0.md`
+- 原始输出：本地保留在 `tasks/current/v2.8-guide-ablation-20261130/` 与 `tasks/current/v2.8-file-revision-20261130/`（未入库）
