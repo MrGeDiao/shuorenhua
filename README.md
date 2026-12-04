@@ -8,11 +8,13 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/MrGeDiao/shuorenhua?style=flat-square&amp;color=246BFD&amp;labelColor=101318" alt="License"></a>
 </p>
 
-说人话是一份给中文去 AI 味的改稿规则（skill），装进 Claude Code、Codex、Cursor、ChatGPT 就能用。它删掉套话、重复铺垫和绕弯句式，交回一版能直接发出去的稿子；数字、条件、承诺和你的口气默认留着，本来没问题的文字不动。
+说人话是一份给中文去 AI 味的改稿规则，贴进 ChatGPT、Claude 等网页对话就能用，也可作为 skill 装进 Claude Code、Codex、Cursor。它删掉套话、重复铺垫和绕弯句式，交回一版能直接发出去的稿子；数字、条件、承诺和你的口气默认留着，本来没问题的文字不动。
 
 ```bash
 npx skills add MrGeDiao/shuorenhua
 ```
+
+不用命令行：打开 [精简规则](dist/shuorenhua-mini.md)（点右上角复制）贴进对话开头，再发要改的文字就行；长期配置见 [ChatGPT / 网页端说明](install/chatgpt.md)。
 
 <p align="center">
   <img src="assets/readme/demo.svg" alt="改写对照：一段 130 字的工作同步改成 56 字，删掉开头的招呼和预告、重复的一句和结尾的致谢，保留每天 24 次降到 7 次和周五前的条件。" width="100%">
