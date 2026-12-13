@@ -20,12 +20,13 @@ EVENTS = [  # 曲线上的发版标注，日期以 GitHub releases 为准
     (date(2026, 6, 18), "v1.9 · Eval Harness"),
     (date(2026, 7, 15), "v2.0 · Plugin 一键安装"),
     (date(2026, 9, 13), "v2.5 · 编辑规则重构"),
+    (date(2026, 12, 14), "v3.0 · 按材料起草"),
 ]
 
-PANEL, BORDER = "#F7F8F5", "#D7DCE2"
-INK, MUTED = "#101318", "#66707C"
-GRID, BASELINE = "#E6E9ED", "#929AA5"
-ACCENT, AREA = "#246BFD", "#246BFD"
+PANEL, BORDER = "#F8FAF7", "#CCDCD4"
+INK, MUTED = "#163D34", "#506B61"
+GRID, BASELINE = "#E1EBE6", "#8BA99C"
+ACCENT, PENCIL = "#125244", "#CE5032"
 
 X0, X1, Y0, PLOT_H = 88, 1150, 340, 210  # 绘图区
 SANS = "-apple-system, 'SF Pro Text', 'PingFang SC', 'Segoe UI', 'Microsoft YaHei', sans-serif"
@@ -63,7 +64,7 @@ def main():
     def xs(d): return X0 + (d - OPEN_DATE).days / span * (X1 - X0)
 
     total = len(star_dates)
-    ymax = math.ceil(total * 1.06 / 20) * 20
+    ymax = max(200, math.ceil(total * 1.06 / 20) * 20)
 
     def ys(v): return Y0 - v * PLOT_H / ymax
 
@@ -72,12 +73,14 @@ def main():
         cum += per_day[d]
         pts.append((xs(d), ys(cum)))
         cum_at[d] = cum
+    if pts[-1][0] < X1:
+        pts.append((X1, ys(cum)))
     line = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
     area = line + f" L{X1},{Y0} L{X0},{Y0} Z"
-    end_x, end_y = pts[-1]
 
     gridlines, ylabels = [], []
-    for v in range(200, ymax, 200):
+    step = math.ceil(ymax / 800) * 100
+    for v in range(step, ymax, step):
         y = ys(v)
         gridlines.append(f'<line x1="{X0}" y1="{y:.1f}" x2="{X1}" y2="{y:.1f}"/>')
         ylabels.append(f'<text x="{X0-10}" y="{y+4:.1f}">{v}</text>')
@@ -94,20 +97,22 @@ def main():
 
     events_svg = []
     for ev_date, label in EVENTS:
+        if ev_date > today:
+            continue
         cum_v = max((c for d, c in cum_at.items() if d <= ev_date), default=0)
         ex, ey = xs(ev_date), ys(cum_v)
         events_svg.append(
             f'<line x1="{ex:.1f}" y1="{ey+6:.1f}" x2="{ex:.1f}" y2="{Y0}" stroke="{BASELINE}" stroke-width="1" stroke-dasharray="2 5"/>\n'
-            f'  <circle cx="{ex:.1f}" cy="{ey:.1f}" r="3.5" fill="{ACCENT}" stroke="{PANEL}" stroke-width="2"/>\n'
+            f'  <circle cx="{ex:.1f}" cy="{ey:.1f}" r="4.5" fill="{PENCIL}" stroke="{PANEL}" stroke-width="2"/>\n'
             f'  <text x="{ex-10:.1f}" y="{ey-15:.1f}" font-family="{SANS}" font-size="12" fill="{MUTED}" text-anchor="end">{label}</text>')
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390" role="img" aria-label="说人话 star 增长曲线：开源 {span} 天，0 到 {total} stars，数据截至 {today}">
   <rect x="1" y="1" width="1198" height="388" fill="{PANEL}" stroke="{BORDER}" stroke-width="1.5"/>
   <rect x="0" y="0" width="1200" height="4" fill="{ACCENT}"/>
 
-  <text x="40" y="37" font-family="{MONO}" font-size="11.5" letter-spacing="1" fill="{ACCENT}">STAR 记录 / 每日更新</text>
-  <text x="40" y="73" font-family="{SANS}" font-size="25" font-weight="700" fill="{INK}">开源以来</text>
-  <text x="40" y="98" font-family="{MONO}" font-size="12.5" fill="{MUTED}">{span} 天 · 数据截至 {today}</text>
+  <text x="40" y="37" font-family="{MONO}" font-size="12" letter-spacing="2" fill="{ACCENT}">SHUORENHUA</text>
+  <text x="40" y="73" font-family="{SANS}" font-size="25" font-weight="700" fill="{INK}">说人话 · Star 增长记录</text>
+  <text x="40" y="98" font-family="{MONO}" font-size="12.5" fill="{MUTED}">开源 {span} 天 · 数据截至 {today}</text>
   <text x="1150" y="75" font-family="{MONO}" font-size="43" font-weight="700" fill="{ACCENT}" text-anchor="end">{total}</text>
   <text x="1150" y="98" font-family="{MONO}" font-size="11.5" letter-spacing="1" fill="{MUTED}" text-anchor="end">STARS</text>
   <line x1="40" y1="112" x2="1160" y2="112" stroke="{BORDER}" stroke-width="1"/>
@@ -123,13 +128,10 @@ def main():
     {''.join(xticks)}
   </g>
 
-  <path d="{area}" fill="{AREA}" fill-opacity="0.07"/>
+  <path d="{area}" fill="{ACCENT}" fill-opacity="0.07"/>
   <path d="{line}" fill="none" stroke="{ACCENT}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 
   {''.join(events_svg)}
-
-  <circle cx="{end_x:.1f}" cy="{end_y:.1f}" r="4.5" fill="{ACCENT}" stroke="{PANEL}" stroke-width="2"/>
-  <text x="{end_x-12:.1f}" y="{end_y-10:.1f}" font-family="{SANS}" font-size="14" font-weight="700" fill="{ACCENT}" text-anchor="end">最新</text>
 </svg>
 '''
     out.write_text(svg, encoding="utf-8")

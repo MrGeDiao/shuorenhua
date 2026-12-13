@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "说人话官方 marketplace。",
-    "version": "2.8.0"
+    "version": "3.0.0"
   },
   "plugins": [
     {
       "name": "shuorenhua",
-      "description": "按用户要求编辑中英文文本，保留事实与作者立场。",
-      "version": "2.8.0",
+      "description": "改中英文稿、按材料起草，支持项目偏好和分组修订清单。",
+      "version": "3.0.0",
       "author": {
         "name": "MrGeDiao"
       },

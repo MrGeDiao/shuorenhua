@@ -4,6 +4,54 @@ import unittest
 import check_repo
 
 
+class ReleaseDocsTests(unittest.TestCase):
+    def setUp(self):
+        self.docs = {
+            "CHANGELOG.md": "## [3.0.1] - 新版\n## [2.8.0] - 旧版",
+            "evals/run-manifest.md": "## v2.8.0 历史\n## v3.0.1\n",
+            "docs/index.html": "<title>说人话 v3.0.1</title><h1>说人话 v3.0.1</h1>旧版 v2.8.0",
+            "dist/shuorenhua-mini.md": "这是 3.0.1 的精简版",
+            "README.md": "以下为 2.6.0 的原始对照稿。\n[实测](evals/results-v3.0.1.md)",
+            "evals/run-eval.md": "results-v3.0.1.md v3.0/criteria.md 123 道基础题 v2.5/suite.json",
+            "evals/benchmark.md": "v3.0/criteria.md",
+            "automation/intake.md": "../evals/v3.0/criteria.md",
+            "automation/intake-prompt.md": "evals/v3.0/criteria.md",
+            "CONTRIBUTING.md": "evals/v3.0/criteria.md",
+            "install/example.md": "本页对应 v3.0.1。",
+        }
+
+    def issues(self):
+        issues = []
+        check_repo.check_release_docs(issues, "3.0.1", self.docs, 123)
+        return issues
+
+    def test_preserves_history_and_reuses_criteria_for_patch_release(self):
+        self.assertEqual(self.issues(), [])
+
+    def test_stale_declarations_report_the_source(self):
+        for path, line in (
+            ("CONTRIBUTING.md", "当前版本是 2.8.0。"),
+            ("install/example.md", "本页对应 v2.8.0。"),
+            (".github/ISSUE_TEMPLATE/bad-case.md", "- 说人话版本：（如 2.7.1）"),
+            ("README.md", "https://github.com/MrGeDiao/shuorenhua/releases/download/v2.8.0/index.html"),
+            ("automation/intake.md", "../evals/v2.5/criteria.md"),
+            ("evals/real-samples.md", "不计入主集120题。"),
+            ("docs/index.html", "<h1>说人话 v2.8.0</h1>"),
+        ):
+            with self.subTest(path=path):
+                original = self.docs.get(path, "")
+                self.docs[path] = original + "\n" + line
+                issues = self.issues()
+                self.assertEqual(len(issues), 1)
+                self.assertTrue(issues[0].startswith(path + ":"), issues)
+                self.docs[path] = original
+
+    def test_missing_release_entry_and_old_latest_changelog_fail(self):
+        self.docs["evals/run-manifest.md"] = "## v2.8.0"
+        self.docs["CHANGELOG.md"] = "## [2.8.0] - 旧版"
+        self.assertEqual(len(self.issues()), 2)
+
+
 class LineNumberTests(unittest.TestCase):
     def test_newline_belongs_to_preceding_line(self):
         text = "甲\n乙\n"

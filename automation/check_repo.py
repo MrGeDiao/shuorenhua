@@ -401,6 +401,50 @@ def check_meta(issues):
             "版本不一致："
             f"plugin.json={plugin_version!r}, metadata={marketplace_version!r}, plugin entry={entry_version!r}",
         )
+    else:
+        return plugin_version
+
+
+def check_release_docs(issues, version, docs, total):
+    """只检查对当前发布的声明和入口，允许引用旧成绩、对照稿和基础题库。"""
+    def check(path, pattern, expected, *, required=False, first=False):
+        text = docs.get(path, "")
+        matches = list(re.finditer(pattern, text, re.MULTILINE))
+        if required and not matches:
+            add_issue(issues, path, "-", "release", f"缺少发布信息：{expected}")
+        for match in matches:
+            if match[1] != expected:
+                add_issue(issues, path, line_number(text, match.start()), "release",
+                          f"应为 {expected}，实际为 {match[1]}")
+            if first:
+                break
+
+    semver = r"(\d+\.\d+\.\d+)"
+    check("CHANGELOG.md", r"^## \[" + semver + r"\]", version, required=True, first=True)
+    check("docs/index.html", r"<(?:title|h1)>说人话 v" + semver, version, required=True)
+    check("dist/shuorenhua-mini.md", r"^这是 v?" + semver, version, required=True)
+    if not re.search(r"^## v" + re.escape(version) + r"(?:\s|$)", docs["evals/run-manifest.md"], re.M):
+        add_issue(issues, "evals/run-manifest.md", "-", "release", f"缺少 v{version} 运行记录")
+
+    public = {"README.md", "CONTRIBUTING.md", ".github/ISSUE_TEMPLATE/bad-case.md", "evals/run-eval.md"}
+    for path in docs:
+        if path.startswith("install/") or path in public:
+            check(path, r"(?:当前版本是?|本页对应)\s*v?" + semver, version)
+            check(path, r"MrGeDiao/shuorenhua/releases/download/v" + semver + "/", version)
+    check(".github/ISSUE_TEMPLATE/bad-case.md", r"说人话版本[：: ]*[(（]如\s*v?" + semver, version)
+    check("README.md", r"\[实测\]\(evals/results-v" + semver, version)
+    check("evals/run-eval.md", r"results-v" + semver + r"\.md", version, required=True, first=True)
+    check("evals/run-eval.md", r"(\d+) 道基础题", str(total))
+    check("evals/real-samples.md", r"主集\s*(\d+)\s*题", str(total))
+
+    # 评测规则可跨补丁版本沿用，反馈模板与评测入口必须指向同一套判据。
+    criteria = re.search(r"(v\d+\.\d+/criteria\.md)", docs.get("evals/run-eval.md", ""))
+    if criteria:
+        for path in ("automation/intake.md", "automation/intake-prompt.md", "evals/benchmark.md",
+                     "CONTRIBUTING.md"):
+            check(path, r"(v\d+\.\d+/criteria\.md)", criteria[1], required=True)
+    else:
+        add_issue(issues, "evals/run-eval.md", "-", "release", "缺少编辑判据链接")
 
 
 def normalized_corpus_body(text):
@@ -605,7 +649,12 @@ def main():
     files = markdown_files(issues)
     links = check_links(files, issues)
     check_case_ids(files, case_matches, rs_matches, issues)
-    check_meta(issues)
+    version = check_meta(issues)
+    if version and case_matches:
+        docs = dict(files)
+        for path in ("CHANGELOG.md", "docs/index.html", "evals/run-manifest.md"):
+            docs[path] = read_text(path, issues, "release") or ""
+        check_release_docs(issues, version, docs, len(case_matches))
     runtime = check_runtime_manifest(issues)
     check_legacy_sources(issues)
     human = check_human_corpus(issues)

@@ -1,5 +1,26 @@
 # 运行评测
 
+## 3.0 双线回归
+
+从仓库根目录使用 `v3_runner.py`。它依赖本地保存的历史会话、旧对照稿和修订样本，只有公开源码时可运行单测，不能重建实测。新一轮用 `prepare 新目录`，续跑沿用原目录。不要覆盖冻结清单。核对[判据](../../evals/v3.0/criteria.md)和[门槛](../../evals/v3.0/gates.md)后，先离线查看进度。
+
+```sh
+python3 automation/eval/v3_runner.py status "$RUN"
+python3 automation/eval/v3_review.py "$RUN"
+```
+
+`RUN` 指向含 FREEZE.json 的目录。第一条列出原判与报警。第二条按模型列出已记账次数、各阶段剩余调用和修订条目数。若某条线即使余题全胜也无法达标，第二条会列出原因并以状态码 1 退出。运行器也会在每次收到结果后检查这些门槛，触线即暂停，保留原判。
+
+只有 `run` 会启动外部 CLI。先确认评测材料可发给指定服务，并核对累计调用上限。按 `pilot → long → core → special → main` 顺序执行。
+
+```sh
+python3 automation/eval/v3_runner.py run "$RUN" --stage "$STAGE" --approved-total "$CAP" --opus-cap "$OPUS_CAP" --limit 1
+```
+
+`CAP` 是本轮累计上限，`OPUS_CAP` 单独限制其中的 Claude 次数，设为 0 会在首个 Claude 任务前停下。两者都包含中断和故障。启动前检查两家 CLI 及会话目录的写权限，预检失败不记账。报告中的 `stage_end_total` 只估算完成当前阶段需要的累计次数，不代表已获授权。批量题按调用计数，成绩按题计算。遇到中断先查对应 attempt 的退出状态和证据，确认故障后才加 `--retry`。不能因低分重试。全部执行完仍须人工核对语义与修订清单。
+
+## 2.5 历史流程
+
 v2.5 分开检查编辑结果与运行证据。质量判据只有一份：[criteria.md](../../evals/v2.5/criteria.md)。运行包清单见 [runtime-files.json](../../runtime-files.json)，主集的中性请求与原文见 [suite.json](../../evals/v2.5/suite.json)。判分模型不固定为某个品牌。
 
 ## 准备一次运行

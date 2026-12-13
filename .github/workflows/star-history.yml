@@ -12,8 +12,8 @@ jobs:
       TZ: Asia/Shanghai
       GH_TOKEN: ${{ github.token }}  # 脚本走 GraphQL 读 stargazers，自带 token 放行（REST 端点会 403）
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           ref: star-data
           path: star-data

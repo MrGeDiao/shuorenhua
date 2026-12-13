@@ -5,5 +5,5 @@
     "skills/shuorenhua/references/examples.md",
     "skills/shuorenhua/references/revision.md"
   ],
-  "description": "Only these files form the full runtime skill. evals and legacy snapshots are development-only."
+  "description": "完整版（full）只安装 files 中的四份文件。单用 SKILL.md 即为 lite。精简版（dist/shuorenhua-mini.md）可单独粘贴使用，演武场（docs/index.html）用浏览器打开。评测和历史快照仅供开发使用。"
 }
