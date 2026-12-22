@@ -1,10 +1,10 @@
 # ChatGPT / 通用 LLM 安装
 
-本页对应 v3.0.0。
+本页对应 v3.0.1。
 
 偶尔改一段话，直接[复制 mini](../dist/shuorenhua-mini.md)，和原文一起发过去。只有几条笔记也行，告诉它写给谁看。
 
-也可以[下载演武场](https://github.com/MrGeDiao/shuorenhua/releases/download/v3.0.0/index.html)，在浏览器里打开。页面会把规则、你的要求和材料拼成一条指令。复制到对话里再发送，网页本身不会把稿子传出去。
+也可以[下载演武场](https://github.com/MrGeDiao/shuorenhua/releases/download/v3.0.1/index.html)，在浏览器里打开。页面会把规则、你的要求和材料拼成一条指令。复制到对话里再发送，网页本身不会把稿子传出去。
 
 ## mini / lite / full 怎么选
 
