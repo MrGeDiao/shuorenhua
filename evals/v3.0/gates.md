@@ -14,10 +14,18 @@
 
 以下席位只用于发布后的完整复验。上面的名单对应 2026-12-13 那一轮，原样保留。
 
-- **Opus 线**：`Claude Code (claude-opus-5-6 medium)` 写，`Antigravity CLI (gemini-4-neon-high)` 审。
-- **Codex 线**：`Codex CLI (gpt-6.2-sol high)` 写，`Antigravity CLI (gemini-4-neon-high)` 审。
+- **Opus 线**：`Claude Code (claude-opus-5-6 medium)` 写，`Antigravity CLI (gemini-4-carbon-medium)` 审。
+- **Codex 线**：`Codex CLI (gpt-6.2-sol high)` 写，`Antigravity CLI (gemini-4-carbon-medium)` 审。
 
-判官换过两次，都发生在改稿题开跑之前。`gpt-6.3-astra high` 在四题校准中错判一题。`gemini-4-neon-medium` 第一次全对，后两次都把「周四可能停机」看成「周四停机」，两条线因此停在校准，没有跑任何改稿题。之后要求候选在独立会话里连做三次、12 题全对，`gemini-4-neon-high` 达标。`gemini-4-carbon-medium` 和 `gpt-6.2-sol high` 也达标，按事先排好的顺序没有选用。四题都很短，不能证明判官审长文同样准确，判为没过的题须对照原文人工复核。
+判官换过三次，都发生在改稿题开跑之前。校准固定用四道短题。
+
+- `gpt-6.3-astra high`：1 次，错判一题，未用。
+- `gemini-4-neon-medium`：3 次中 2 次把「周四可能停机」看成「周四停机」，两条线停在校准。
+- `gemini-4-neon-high`：单独连做 3 次全对，正式启动后两条线又各看错同一题，再次停下。比对两边的输入、会话和环境，没找到原因。「连过 3 次就用」的标准因此作废。
+- `gemini-4-carbon-medium`：先做 3 次全对，再按正式运行的入口加做 5 次，全对，选用。
+- `gpt-6.2-sol high`：3 次全对，按事先排好的顺序没有选用。
+
+四题只能筛掉明显看错稿的判官，不能证明它审长文同样准确。判为没过的题须对照原文人工复核。
 
 题目范围和硬门槛不变，段 3 不跑。先跑上轮保真没过的题，确认有硬失败就停。没有再跑完其余题，先跑的成绩直接计入，不重跑。改稿和判分模型都换过，成绩不与上轮直接相比。Opus 线 4 篇长文的旧版对照稿由 Opus 5.5 写成，新旧胜负里混有模型差异，只作参考。
 
