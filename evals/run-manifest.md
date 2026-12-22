@@ -370,7 +370,7 @@
 
 ## v3.0.0 发布后双线复验（2026-12-22）
 
-- 结论：未通过，两条线都只剩 REV-01 任务失败。成绩、复核和限制见[复验记录](results-v3.0.0-recheck.md)。
+- 结论：Codex 线达到门槛，Claude 线没有，整体未通过。两条线都只剩 REV-01 任务失败。成绩、复核和限制见[复验记录](results-v3.0.0-recheck.md)。
 - 冻结：规则、判据和题目同取 `1e2b115`。冻结清单 SHA-256，Codex 线 `d476fa664d8a13d56067278ffca7444af55f82ec821f870c3fb85bc9da3d71de`，Claude 线 `cca8bbe19a02eb3073fd205dfff7f88d09c9285419febe1e5d3200846a6e59dd`。
 - 环境：Codex CLI 0.179.0，gpt-6.2-sol high。Claude Code 2.1.354，claude-opus-5-6 medium，走订阅登录。Antigravity CLI 1.6.1，gemini-4-carbon-medium 审两条线。
 - 用量：有效调用 208 次，Codex 线 100，Claude 线 108，各含 1 次校准。另有 2 次判官限额失败，重置后续跑。没有因低分重跑，没有中途换模型。Claude 按 API 价折算约 8.24 美元。
