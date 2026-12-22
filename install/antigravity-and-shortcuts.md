@@ -1,6 +1,6 @@
 # Antigravity 与桌面快捷键（PopClip / Bob / Raycast）
 
-本页对应 v3.0.0。以下是接入示例，桌面扩展未逐一实测。请用所装扩展的变量选择器插入选中文本。调用在线模型会把选中的文字交给相应服务。
+本页对应 v3.0.1。以下是接入示例，桌面扩展未逐一实测。请用所装扩展的变量选择器插入选中文本。调用在线模型会把选中的文字交给相应服务。
 
 ## Antigravity（IDE / CLI）
 
@@ -99,6 +99,6 @@ agy -p "$PROMPT" --model claude-opus-5-5-medium
 
 ## 免安装网页演武场
 
-[下载演武场](https://github.com/MrGeDiao/shuorenhua/releases/download/v3.0.0/index.html)，用浏览器打开。可以对比新旧两版改过的稿子，也可以把自己的材料和要求拼成一条指令，复制到对话里用。
+[下载演武场](https://github.com/MrGeDiao/shuorenhua/releases/download/v3.0.1/index.html)，用浏览器打开。可以对比新旧两版改过的稿子，也可以把自己的材料和要求拼成一条指令，复制到对话里用。
 
 有了修订清单，把原文和清单贴回来，勾选想保留的改动。预览满意后，把生成的口令发回原对话。页面只在本地处理文字，不会改动你的文件。[查看源码](../docs/index.html)

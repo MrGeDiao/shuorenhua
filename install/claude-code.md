@@ -1,6 +1,6 @@
 # Claude Code 安装
 
-本页对应 v3.0.0。升级时请核对本地定制，并用新的运行文件替换旧安装。
+本页对应 v3.0.1。升级时请核对本地定制，并用新的运行文件替换旧安装。
 
 ## 方式 1：plugin 一键安装（推荐）
 
@@ -17,7 +17,7 @@ Git 插件会拉取源仓库，但只加载 `skills/shuorenhua/` 下的四个运
 
 - `mini`：把 [`dist/shuorenhua-mini.md`](../dist/shuorenhua-mini.md) 贴进单次会话，适合上下文很紧时临时用（不参与自动发现，不含修订稿）。
 - `lite`：只放 [`SKILL.md`](../skills/shuorenhua/SKILL.md)，适合轻量改写和审稿（不含修订稿）。
-- `full`：放 `SKILL.md`、`references/editing-guide.md`、`references/examples.md`、`references/revision.md` 四个文件。支持贴文字出修订稿，也支持直接修改本地文件；[实测记录](../evals/results-v3.0.0.md)里有 Claude Code 的改稿和修订结果。完整验收没有通过，发布前的定向复查只用了 Codex。
+- `full`：放 `SKILL.md`、`references/editing-guide.md`、`references/examples.md`、`references/revision.md` 四个文件。支持贴文字出修订稿，也支持直接修改本地文件；[实测记录](../evals/results-v3.0.1.md)里有 Claude Code 的成绩，53 题里有 1 道修订题没过，完整验收仍未通过。
 
 手动升级时先用空目录收集四个运行文件，核对本地定制后再替换旧目录，避免残留旧版词表文件。
 

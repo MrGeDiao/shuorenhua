@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="dist/shuorenhua-mini.md"><strong>复制精简版</strong></a> &nbsp;·&nbsp; <a href="https://github.com/MrGeDiao/shuorenhua/releases/download/v3.0.0/index.html">下载演武场</a> &nbsp;·&nbsp; <a href="#安装">安装</a> &nbsp;·&nbsp; <a href="evals/results-v3.0.0.md">实测</a>
+  <a href="dist/shuorenhua-mini.md"><strong>复制精简版</strong></a> &nbsp;·&nbsp; <a href="https://github.com/MrGeDiao/shuorenhua/releases/download/v3.0.1/index.html">下载演武场</a> &nbsp;·&nbsp; <a href="#安装">安装</a> &nbsp;·&nbsp; <a href="evals/results-v3.0.1.md">实测</a>
 </p>
 
 **说人话** 是个帮你去 AI 味的写作 skill。能改中英文稿子，3.0 也能拿几条笔记写初稿。
@@ -85,7 +85,7 @@ npx skills add MrGeDiao/shuorenhua
 > 改为：边做边确认彼此理解一致<br>
 > 理由：“对齐”也可能指对进度或优先级；这里取最常说的“理解一致”这一种读法
 
-要是你说的「对齐」指的是进度，回一句 `撤销 3` 就能把原话换回来。嫌一条条看麻烦，回 `只留稳妥的`，猜的就都撤了。想自己挑，可以把完整清单贴进[演武场](https://github.com/MrGeDiao/shuorenhua/releases/download/v3.0.0/index.html)，勾选、预览，再把生成的口令发回原对话。
+要是你说的「对齐」指的是进度，回一句 `撤销 3` 就能把原话换回来。嫌一条条看麻烦，回 `只留稳妥的`，猜的就都撤了。想自己挑，可以把完整清单贴进[演武场](https://github.com/MrGeDiao/shuorenhua/releases/download/v3.0.1/index.html)，勾选、预览，再把生成的口令发回原对话。
 
 **只想看清单，记得加上「不改文件」。** 指定本地文件要修订稿或修订清单，有编辑权限时，默认会把改动直接写进去，包括「猜的」。
 
@@ -126,7 +126,7 @@ npx skills add MrGeDiao/shuorenhua
 
 ## 安装
 
-**网页版**　[复制 mini](dist/shuorenhua-mini.md) 就能改稿、起草。想先看几个例子，[下载演武场](https://github.com/MrGeDiao/shuorenhua/releases/download/v3.0.0/index.html)，用浏览器打开。页面在本地拼指令、预览修订，不会把稿子传出去。写稿时把指令贴进你选的对话工具。[网页端详细用法](install/chatgpt.md) · [演武场源码](docs/index.html)
+**网页版**　[复制 mini](dist/shuorenhua-mini.md) 就能改稿、起草。想先看几个例子，[下载演武场](https://github.com/MrGeDiao/shuorenhua/releases/download/v3.0.1/index.html)，用浏览器打开。页面在本地拼指令、预览修订，不会把稿子传出去。写稿时把指令贴进你选的对话工具。[网页端详细用法](install/chatgpt.md) · [演武场源码](docs/index.html)
 
 **Codex、Cursor、Antigravity 等**　用页首的安装命令。完整版只有[四份 Markdown](skills/shuorenhua/)，包含分组修订和项目偏好。手动升级时四份一起换。
 
@@ -145,7 +145,9 @@ npx skills add MrGeDiao/shuorenhua
 
 发版前又改了一轮，普通改稿和修订都保住了这个「的」。所以真要发出去的稿子，哪怕只改了一个字，也值得再看一眼。
 
-[3.0 的验证记录](evals/results-v3.0.0.md)里有各轮成绩和改错的例子。早期长文对比，29 对里新版 20 胜、6 平、3 负。加上新功能后，两条线都没过全部验收。最后用 Codex 复查了 12 题，没有重跑完整双模型测试。
+[3.0 的验证记录](evals/results-v3.0.0.md)里有各轮成绩和改错的例子。早期长文对比，29 对里新版 20 胜、6 平、3 负。加上新功能后，两条线都没过全部验收。
+
+3.0.1 改完规则又[重新测了一遍](evals/results-v3.0.1.md)。Codex 49 题过了 48 题，Claude Code 53 题过了 52 题，没过的是同一道修订题。Claude Code 要求一题都不能错，所以完整验收还是没通过。
 
 遇到改坏的地方，欢迎[贴一段原文和改稿](https://github.com/MrGeDiao/shuorenhua/issues/new?template=bad-case.md)，顺便说说你本来想怎么写。记得隐去私人信息。
 
