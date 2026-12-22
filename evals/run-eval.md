@@ -15,6 +15,7 @@
 | 起草、项目偏好、分组修订、语气和无配置使用 | [37 道专项题](v3.0/special.json) |
 | 日常改稿，哪些该改、哪些该留 | [123 道基础题](v2.5/suite.json)，沿用原题号和请求 |
 | 查旧题的设计思路 | [原始题库](benchmark.md)和[盲测编号对照](benchmark-map.md) |
+| 中文复盘的标题、引号和空铺垫（[issue #23](https://github.com/MrGeDiao/shuorenhua/issues/23)） | [2 道自造回归题](regressions/issue-23.json)，单独记录，不计入专项题和基础题 |
 | 看整段文字的改写对照 | [合成场景样本](real-samples.md)，单独记录，不计入基础题 |
 
 ## 想跑一轮评测
